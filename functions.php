@@ -402,7 +402,7 @@ function failUpload(int $code, string $message, array $files = []): void
     http_response_code($code);
     exit($message);
 }
-  
+
 function userCreatedTimeAgo($username)
 {
     global $db;
@@ -416,4 +416,22 @@ function userCreatedTimeAgo($username)
     $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
     return $user['created_at'];
+}
+
+function viewGalleryPost($pid)
+{
+    $sql = "SELECT Gallery.pid, Gallery.filename, Gallery.thumbname, Gallery.originalname,
+                   Gallery.description, Gallery.title, Gallery.time, Gallery.uid,
+                   `Users`.username
+            FROM Gallery
+            LEFT JOIN `Users` ON Gallery.uid = `Users`.uid
+            WHERE Gallery.pid = :pid
+            LIMIT 1";
+
+    global $db;
+    $stmt = $db->prepare($sql);
+    $stmt->bindValue(':pid', (int)$pid, PDO::PARAM_INT);
+    $stmt->execute();
+
+    return $stmt->fetch(PDO::FETCH_ASSOC); // array, or false if no such pid
 }
