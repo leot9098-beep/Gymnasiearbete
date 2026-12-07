@@ -574,3 +574,9 @@ dialog::backdrop {
     visibility: visible;
     }
 }
+#ProfileView a {
+
+        color: white;
+        text-decoration: none;
+        display: flex;
+    }

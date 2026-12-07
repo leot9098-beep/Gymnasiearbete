@@ -435,3 +435,4 @@ function viewGalleryPost($pid)
 
     return $stmt->fetch(PDO::FETCH_ASSOC); // array, or false if no such pid
 }
+function userspost($uid) {}

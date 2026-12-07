@@ -44,7 +44,7 @@ require_once 'bancheck.php';
                     <span>Login</span></a>
 
             <?php } else { ?>
-                <a class="flexnav" href="profile.php"> <img src="assets/Profile.png">
+                <a class="flexnav" href="user.php"> <img src="assets/Profile.png">
                     <span>Profile</span></a>
             <?php } ?>
         </div>

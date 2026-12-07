@@ -85,7 +85,7 @@ if (isset($_POST['submit'])) {
                     <span>Login</span></a>
 
             <?php } else { ?>
-                <a class="flexnav" href="profile.php"> <img src="assets/Profile.png">
+                <a class="flexnav" href="user.php"> <img src="assets/Profile.png">
                     <span>Profile</span></a>
             <?php } ?>
         </div>
@@ -110,6 +110,12 @@ if (isset($_POST['submit'])) {
                 echo "<p>error " . "$error" . "</p>";
             }
             ?>
+            <div id="ProfileEnd">
+                <div class="nav"><a href="user.php">[Return to profile]</a></div>
+                <div class="nav"><a href="logout.php">[Log Out]</a></div>
+                <div class="nav"><a href="profile.php" onclick="warningpopup(); return false;" style="color: red;">[Delete Account]</a></div>
+
+            </div>
         </div>
 
 
@@ -135,17 +141,22 @@ if (isset($_POST['submit'])) {
                 </div>
                 <input type="submit" class="flexbutton" name="submit" value="Change">
             </form>
-            <div id="ProfileEnd">
-                <div class="nav"><a href="logout.php">[Log Out]</a></div>
-                <div class="nav"><a href="logout.php" style="color: red;">[Delete Account]</a></div>
-            </div>
-
 
         </div>
-
-
+        <div id="warning">
+            <h1 style="color: red; text-decoration: underline;">Warning!</h1>
+            <h2>You are <span style="font-weight: bold;">perminantly</span> deleting your account, including your comments and post.</h2>
+            <p>Are you sure you want to Proceed?</p>
+            <a class="shake" href="logout.php">[Yes]</a>
+            <a href="profile.php">[No]</a>
+        </div>
 
 </body>
+<script>
+    function warningpopup() {
+        document.getElementById('warning').style.display = 'block';
+    }
+</script>
 
 <style>
     #container {
@@ -172,12 +183,7 @@ if (isset($_POST['submit'])) {
         gap: 20px;
     }*/
 
-    #ProfileEdit a {
 
-        color: white;
-        text-decoration: none;
-        display: flex;
-    }
 
     #ProfileEnd {
         margin-top: 60px;
@@ -196,6 +202,48 @@ if (isset($_POST['submit'])) {
         background: rgba(75, 75, 75, 0.5);
         color: white;
         padding: 10px;
+    }
+
+    #warning {
+        position: absolute;
+        background: rgb(41, 41, 41);
+        padding: 100px;
+        display: none;
+        align-self: center;
+        justify-self: center;
+        justify-content: center;
+        align-items: center;
+        border: rgb(100, 100, 100) 2px solid;
+        text-align: center;
+    }
+
+    #warning a {
+        font-weight: bold;
+        text-decoration: none;
+        color: white;
+        display: inline-block;
+
+    }
+
+    .shake {
+        animation: shake 0.1s ease-in-out infinite;
+    }
+
+
+    @keyframes shake {
+
+        0%,
+        100% {
+            transform: translateY(0);
+        }
+
+        25% {
+            transform: translateY(-1px);
+        }
+
+        75% {
+            transform: translateY(1px);
+        }
     }
 </style>
 

@@ -17,10 +17,10 @@ require_once 'bancheck.php';
     <div class="indextopspace"></div>
     <div class="Indexmenu">
         <div class="menu">
-            <?php if (isset($_SESSION['username'])) { ?>
+            <!-- <?php if (isset($_SESSION['username'])) { ?>  kanske ta bort
                 <a class="indexlink" href="user.php?username=<?= $_SESSION['username'] ?>">Logged in as <?= $_SESSION['username'] ?><?= '<img class="small-profile" src="avatars/' . getAvatar(getUserID()) . '" alt="Profile" width="32" height="32">' ?></a>
                 <a class="indexlink" href="profile.php">Modify User</a>
-            <?php } ?>
+            <?php } ?>-->
         </div>
 
         <a href="index.php"><img class="titleimg" src="assets/Book of whos - Title.png" alt="Book of Whos"></a>
@@ -52,7 +52,7 @@ require_once 'bancheck.php';
                         <span>Login</span></a>
 
                 <?php } else { ?>
-                    <a class="flexnav" href="profile.php"> <img src="assets/Profile.png">
+                    <a class="flexnav" href="user.php"> <img src="assets/Profile.png">
                         <span>Profile</span></a>
                     <!--<a class="indexlink" href="logout.php">Log out</a>-->
                 <?php } ?>
