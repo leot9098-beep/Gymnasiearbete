@@ -186,6 +186,7 @@ if (isset($_POST['submit'])) {
 
     #ProfileEnd {
         margin-top: 60px;
+        font-weight: bold;
     }
 
 
@@ -214,8 +215,18 @@ if (isset($_POST['submit'])) {
         align-items: center;
         border: rgb(100, 100, 100) 2px solid;
         text-align: center;
-        white-space: 1000000px;
+        isolation: isolate;
     }
+
+    /*  #warning::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+    }*/
+
 
     #warning a {
         font-weight: bold;
