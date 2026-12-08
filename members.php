@@ -1,9 +1,5 @@
 <!DOCTYPE html>
 <html lang="en">
-<?php session_start();
-require_once 'functions.php';
-require_once 'bancheck.php';
-?>
 
 <head>
     <meta charset="UTF-8">
@@ -57,10 +53,9 @@ require_once 'bancheck.php';
             <option>Oldest member</option>
         </select>
         <br>
-        <form class="Searcharea">
-            <input type="text" id="search" name="search" />
+        <form method="GET" class="Searcharea">
+            <input type="text" id="search" name="search" value="<?php echo $_GET['search']; ?>" />
             <input id="search_button" type="submit" value="" />
-
         </form>
     </div>
 
@@ -68,7 +63,10 @@ require_once 'bancheck.php';
         <?php
         $counter = 0;
         require_once 'functions.php';
-        $records = getMembers();
+        $sort = "time";
+        $order = "new";
+        $filter = $_GET['search'];
+        $records = getMembers($sort, $order, $filter);
         while ($row = $records->fetch(PDO::FETCH_ASSOC)) { ?>
             <?php $username = $row['username']; ?>
             <?php $time = $row['created_at']; ?>

@@ -286,14 +286,29 @@ function banUser($uid, $reason, $expiry)
     return $stmt->execute();
 }
 
-function getMembers()
+function getMembers(string $order, string $sort, ?string $filter)
 {
-
-    $sql = "SELECT Users.username, Users.created_at FROM Users ORDER BY Users.created_at DESC";
-
     global $db;
+    // Whitelist: column names can't be bound as parameters
+    $sortColumns = [
+        'time' => 'Users.created_at',
+    ];
+    $sqlsort  = $sortColumns[$sort] ?? 'Users.created_at';
+    $sqlorder = ($order === 'new') ? 'ASC' : 'DESC';
+
+    $sql = "SELECT Users.username, Users.created_at FROM Users";
+    $params = [];
+
+    if ($filter !== null && $filter !== '') {
+        $sql .= " WHERE Users.username LIKE :filter";
+        // escape literal % _ \ in the user's input, then add wildcards
+        $params[':filter'] = '%' . addcslashes($filter, '%_\\') . '%';
+    }
+
+    $sql .= " ORDER BY $sqlsort $sqlorder";
+
     $stmt = $db->prepare($sql);
-    $stmt->execute();
+    $stmt->execute($params);
     return $stmt;
 }
 
