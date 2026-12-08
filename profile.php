@@ -144,11 +144,10 @@ if (isset($_POST['submit'])) {
 
         </div>
         <div id="warning">
-            <h1 style="color: red; text-decoration: underline;">Warning!</h1>
-            <h2>You are <span style="font-weight: bold;">perminantly</span> deleting your account, including your comments and post.</h2>
+            <h1 style="color: red; text-decoration: underline; font-size:60px;">Warning!</h1>
+            <p>You are <span style="font-weight: bold;">perminantly</span> deleting your account, including your comments and post.</p>
             <p>Are you sure you want to Proceed?</p>
-            <a class="shake" href="logout.php">[Yes]</a>
-            <a href="profile.php">[No]</a>
+            <a class="shake" href="logout.php" style="color: red; margin-right:100px;">[Yes]</a> <a href="profile.php">[No]</a>
         </div>
 
 </body>
@@ -215,6 +214,7 @@ if (isset($_POST['submit'])) {
         align-items: center;
         border: rgb(100, 100, 100) 2px solid;
         text-align: center;
+        white-space: 1000000px;
     }
 
     #warning a {
@@ -222,6 +222,7 @@ if (isset($_POST['submit'])) {
         text-decoration: none;
         color: white;
         display: inline-block;
+
 
     }
 
@@ -243,6 +244,7 @@ if (isset($_POST['submit'])) {
 
         75% {
             transform: translateY(1px);
+            transform: translateX(1px);
         }
     }
 </style>
