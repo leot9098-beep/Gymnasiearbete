@@ -34,8 +34,6 @@ if (isset($_POST['submit'])) {
             } else {
                 $error = true;
             }
-        } else {
-            echo "You must enter a username, and password.";
         }
     } else {
         $error = true;
@@ -59,23 +57,37 @@ if (isset($_POST['submit'])) {
     <!--NAVBAR OCH TITEL-->
     <div class="sidenavbar">
         <div class="quicknav">
-            <a class="flexnav" href="upload.php"> <img src="assets/Upload.png">
-                <span>Upload</span></a>
-        </div>
-        <div class="quicknav">
             <a class="flexnav" href="forum.php"> <img src="assets/Forum.png">
                 <span>Forum</span></a>
         </div>
-        <div class="quicknav ">
-            <a class="flexnav" href="index.php"> <img src="assets/Book of whos - Title.png"></a>
+        <div class="quicknav">
+            <a class="flexnav" href="upload.php"> <img src="assets/Upload.png">
+                <span>Upload</span></a>
         </div>
         <div class="quicknav">
             <a class="flexnav" href="gallery.php"> <img src="assets/Gallery.png">
                 <span>Gallery</span></a>
         </div>
         <div class="quicknav">
+            <a class="flexnav" href="index.php"> <img src="assets/Book of whos - Title.png"></a>
+        </div>
+        <div class="quicknav">
+            <a class="flexnav" href="members.php"> <img src="assets/Members.png">
+                <span>Members</span></a>
+        </div>
+        <div class="quicknav">
             <a class="flexnav" href="rules.php"> <img src="assets/Questionmark.png">
                 <span>Rules</span></a>
+        </div>
+        <div class="quicknav"><?php if (!isset($_SESSION['username'])) { ?>
+
+                <a class="flexnav" href="login.php"> <img src="assets/Profile.png">
+                    <span>Login</span></a>
+
+            <?php } else { ?>
+                <a class="flexnav" href="user.php"> <img src="assets/Profile.png">
+                    <span>Profile</span></a>
+            <?php } ?>
         </div>
     </div>
 
@@ -93,46 +105,57 @@ if (isset($_POST['submit'])) {
             echo '<p>Uploads: </p>';
             echo "<p>User id: $uid</p>";
             echo '<p>Status: ' . rand(-1000, 1000) . ' Social Credit </p>';
-            echo '<p>IQ level: ' . rand(0, 100) . '% smart </p>';
+            echo '<p>ZZZ Pulls (not permanent): ' . rand(-100, 100) . ' pulls </p>';
             if ($error) {
                 echo "<p>error " . "$error" . "</p>";
             }
             ?>
+            <div id="ProfileEnd">
+                <div class="nav"><a href="user.php">[Return to profile]</a></div>
+                <div class="nav"><a href="logout.php">[Log Out]</a></div>
+                <div class="nav"><a href="profile.php" onclick="warningpopup(); return false;" style="color: red;">[Delete Account]</a></div>
+
+            </div>
         </div>
 
 
         <div id="ProfileEdit">
             <form method="post" action="">
                 <label for="username">Change username:</label>
-                <input type="text" id="username" class="superman" name="username" autocomplete="off" placeholder="Enter new username...">
+                <input type="text" id="username" class="superman" name="username" autocomplete="off" placeholder="Enter new username..." required>
                 <!--   <input type="text" id="username" name="username" autocomplete="off" required value="<?php echo $_SESSION['username']; ?>">-->
                 <br>
                 <label for="password">Change password:</label>
-                <input type="password" id="username" class="superman" name="password" placeholder="Enter new password...">
+                <input type="password" id="username" class="superman" name="password" placeholder="Enter new password..." required>
                 <br>
-                <label for="password">Change Profile avatar:</label>
+                <label for="password">Change Profile picture:</label>
                 <div class="Bigmenu">
                     <div class="quicknav" id="bigzone" style="max-width: 100%;">
                         <label for="image" style="border: rgb(100, 100, 100) 1px solid; width: 100%; padding: 180px 0px 180px 0px;"><input type="file" id="image" name="image" accept="image/jpeg , image/png, image/gif, image/webp" hidden>
                             <img src="assets/Upload.png"> <br>
-                            <span style="font-size: 20px; font-weight:bold">Upload a image here</span>
+                            <span style="font-size: 20px; font-weight:bold">Upload profile picture here</span>
                             <br> <span>Supports jpg, png, gif and webp files up to 100MB</span>
 
                         </label>
                     </div>
                 </div>
                 <input type="submit" class="flexbutton" name="submit" value="Change">
-
             </form>
-            <div id="ProfileEnd">
-                <div class="nav"><a href="logout.php">[Log Out]</a></div>
-                <div class="nav"><a href="logout.php" style="color: red;">[Delete Account]</a></div>
-            </div>
 
-
+        </div>
+        <div id="warning">
+            <h1 style="color: red; text-decoration: underline; font-size:60px;">Warning!</h1>
+            <p>You are <span style="font-weight: bold;">perminantly</span> deleting your account, including your comments and post.</p>
+            <p>Are you sure you want to Proceed?</p>
+            <a class="shake" href="logout.php" style="color: red; margin-right:100px;">[Yes]</a> <a href="profile.php">[No]</a>
         </div>
 
 </body>
+<script>
+    function warningpopup() {
+        document.getElementById('warning').style.display = 'block';
+    }
+</script>
 
 <style>
     #container {
@@ -159,12 +182,7 @@ if (isset($_POST['submit'])) {
         gap: 20px;
     }*/
 
-    #ProfileEdit a {
 
-        color: white;
-        text-decoration: none;
-        display: flex;
-    }
 
     #ProfileEnd {
         margin-top: 60px;
@@ -183,6 +201,51 @@ if (isset($_POST['submit'])) {
         background: rgba(75, 75, 75, 0.5);
         color: white;
         padding: 10px;
+    }
+
+    #warning {
+        position: absolute;
+        background: rgb(41, 41, 41);
+        padding: 100px;
+        display: none;
+        align-self: center;
+        justify-self: center;
+        justify-content: center;
+        align-items: center;
+        border: rgb(100, 100, 100) 2px solid;
+        text-align: center;
+        white-space: 1000000px;
+    }
+
+    #warning a {
+        font-weight: bold;
+        text-decoration: none;
+        color: white;
+        display: inline-block;
+
+
+    }
+
+    .shake {
+        animation: shake 0.1s ease-in-out infinite;
+    }
+
+
+    @keyframes shake {
+
+        0%,
+        100% {
+            transform: translateY(0);
+        }
+
+        25% {
+            transform: translateY(-1px);
+        }
+
+        75% {
+            transform: translateY(1px);
+            transform: translateX(1px);
+        }
     }
 </style>
 
