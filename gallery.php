@@ -190,6 +190,22 @@ require_once 'bancheck.php';
             // Implement the delete logic here
         }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+        //STYLA HÄR//
+
+
         function moderateImage(pid) {
             console.log(`Moderating image with pid: ${pid}`);
 
@@ -202,7 +218,7 @@ require_once 'bancheck.php';
 
             const close_button = document.createElement('button');
             close_button.type = 'button';
-            close_button.textContent = '×';
+            close_button.textContent = 'X';
             close_button.setAttribute('aria-label', 'Close');
 
             const content = document.createElement('p');
